@@ -32,14 +32,14 @@ cd coati
 make build-linux
 ```
 
-Install to `~/.local/bin` (default), set `PREFIX` for a custom prefix, or install to `/usr/local/bin` with `make install-system` (`sudo` only if needed). `make package` builds a `.deb` under `dist/` (binary at `/usr/bin`) for manual installation via `dpkg`:
+Install to `~/.local/bin` (default), set `PREFIX` for a custom prefix, or install to `/usr/local/bin` with `make install-system` (`sudo` only if needed). `make deb` builds a `.deb` under `dist/` (binary at `/usr/bin`) for manual installation via `dpkg`:
 
 ```bash
 make install
 make uninstall
 make install-system     # Install binary to /usr/local/bin (sudo only if needed)
 make uninstall-system   # Remove from /usr/local/bin (sudo only if needed)
-make package            # Build .deb — install manually: sudo dpkg -i dist/*.deb
+make deb                # Build .deb — install manually: sudo dpkg -i dist/*.deb
 ```
 
 ## Usage
@@ -112,7 +112,7 @@ make install           # Install binary to ~/.local/bin
 make uninstall         # Remove from ~/.local/bin
 make install-system    # Install binary to /usr/local/bin
 make uninstall-system  # Remove from /usr/local/bin
-make package           # Build .deb into dist/ (binary at /usr/bin)
+make deb               # Build .deb into dist/ (binary at /usr/bin)
 ```
 
 ## Contributing

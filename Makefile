@@ -2,7 +2,7 @@ MAKEFLAGS += --no-print-directory
 
 .DEFAULT_GOAL := help
 
-.PHONY: build build-linux clean fmt help install install-system lint package quality test uninstall uninstall-system
+.PHONY: build build-linux clean deb fmt help install install-system lint quality test uninstall uninstall-system
 
 BINARY_NAME := coati
 
@@ -41,8 +41,8 @@ install: ## Install to ~/.local/bin (requires prior make build-linux)
 uninstall: ## Remove from ~/.local/bin (sudo only if needed)
 	@./.make/uninstall.sh
 
-package: ## Build a .deb into dist/ (requires prior make build-linux)
-	@./.make/package.sh
+deb: ## Build a .deb into dist/ (requires prior make build-linux)
+	@./.make/deb.sh
 
 install-system: ## Install to /usr/local/bin (requires prior make build-linux)
 	@./.make/install-system.sh
