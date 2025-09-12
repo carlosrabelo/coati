@@ -1,11 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 BINARY_NAME="coati"
 CMD_PATH="./coati/cmd/coati"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+TARGET_DIR="${TARGET_DIR:-$ROOT_DIR/target}"
 
-mkdir -p "$ROOT_DIR/bin"
+mkdir -p "$TARGET_DIR/debug"
 cd "$ROOT_DIR"
-go build -o "$ROOT_DIR/bin/$BINARY_NAME" "$CMD_PATH"
-echo "Binary ready at: $ROOT_DIR/bin/$BINARY_NAME"
+go build -gcflags="all=-N -l" -o "$TARGET_DIR/debug/$BINARY_NAME" "$CMD_PATH"
+echo "Debug binary ready at: $TARGET_DIR/debug/$BINARY_NAME"

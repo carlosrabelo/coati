@@ -29,16 +29,17 @@ CLI that generates `/etc/hosts` and `~/.ssh/config` from a YAML definition store
 ```bash
 git clone https://github.com/carlosrabelo/coati.git
 cd coati
-make build
+make build-linux
 ```
 
-Install to `~/.local/bin` (default), or set `PREFIX` for a custom prefix. System-wide install is via a `.deb`:
+Install to `~/.local/bin` (default), set `PREFIX` for a custom prefix, or install to `/usr/local/bin` with `make install-system` (`sudo` only if needed). `make package` builds a `.deb` under `dist/` (binary at `/usr/bin`) for manual installation via `dpkg`:
 
 ```bash
 make install
 make uninstall
-make package   # compiled CLIs only — see Development
-sudo dpkg -i dist/*.deb
+make install-system     # Install binary to /usr/local/bin (sudo only if needed)
+make uninstall-system   # Remove from /usr/local/bin (sudo only if needed)
+make package            # Build .deb — install manually: sudo dpkg -i dist/*.deb
 ```
 
 ## Usage
@@ -85,7 +86,7 @@ Overrides:
 ```
 coati/cmd/coati/         # CLI entry point
 coati/internal/          # App, domain, services, adapters
-bin/                     # Compiled binaries (git-ignored)
+target/                  # Build output: target/debug/, target/release/ (git-ignored)
 dist/                    # .deb packages (git-ignored)
 .make/                   # Build, install, and package scripts
 testdata/                # Test fixtures
@@ -103,13 +104,15 @@ Runtime (system-only):
 ## Development
 
 ```bash
-make build           # Compile binary to bin/coati
-make test            # Run all tests
-make quality         # Format, vet, and lint
-make install         # Install binary to ~/.local/bin
-make uninstall       # Remove from ~/.local/bin
-make package         # Build .deb into dist/ (binary at /usr/bin)
-make deb             # Alias for package
+make build             # Debug build into target/debug/coati
+make build-linux       # Release build into target/release/coati
+make test              # Run all tests
+make quality           # Format, vet, and test
+make install           # Install binary to ~/.local/bin
+make uninstall         # Remove from ~/.local/bin
+make install-system    # Install binary to /usr/local/bin
+make uninstall-system  # Remove from /usr/local/bin
+make package           # Build .deb into dist/ (binary at /usr/bin)
 ```
 
 ## Contributing

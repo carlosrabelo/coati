@@ -29,16 +29,17 @@ CLI que gera `/etc/hosts` e `~/.ssh/config` a partir de uma definição YAML arm
 ```bash
 git clone https://github.com/carlosrabelo/coati.git
 cd coati
-make build
+make build-linux
 ```
 
-Instale em `~/.local/bin` (padrão), ou defina `PREFIX` para um prefixo próprio. A instalação no sistema é via `.deb`:
+Instale em `~/.local/bin` (padrão), defina `PREFIX` para um prefixo próprio ou instale em `/usr/local/bin` com `make install-system` (`sudo` apenas se necessário). `make package` gera um `.deb` em `dist/` (binário em `/usr/bin`) para instalação manual via `dpkg`:
 
 ```bash
 make install
 make uninstall
-make package   # só para CLIs compilados — veja Desenvolvimento
-sudo dpkg -i dist/*.deb
+make install-system     # Instala o binário em /usr/local/bin (sudo apenas se necessário)
+make uninstall-system   # Remove de /usr/local/bin (sudo apenas se necessário)
+make package            # Gera .deb — instale manualmente: sudo dpkg -i dist/*.deb
 ```
 
 ## Uso
@@ -85,7 +86,7 @@ Overrides:
 ```
 coati/cmd/coati/         # Ponto de entrada CLI
 coati/internal/          # App, domain, services, adapters
-bin/                     # Binários compilados (ignorado pelo git)
+target/                  # Saída de build: target/debug/, target/release/ (ignorado pelo git)
 dist/                    # Pacotes .deb (ignorado pelo git)
 .make/                   # Scripts de build, instalação e empacotamento
 testdata/                # Fixtures de teste
@@ -103,13 +104,15 @@ Em runtime (só sistema):
 ## Desenvolvimento
 
 ```bash
-make build           # Compila o binário em bin/coati
-make test            # Executa todos os testes
-make quality         # Formata, verifica e executa o linter
-make install         # Instala o binário em ~/.local/bin
-make uninstall       # Remove de ~/.local/bin
-make package         # Gera o .deb em dist/ (binário em /usr/bin)
-make deb             # Atalho para package
+make build             # Build debug em target/debug/coati
+make build-linux       # Build release em target/release/coati
+make test              # Executa todos os testes
+make quality           # Formata, verifica e executa os testes
+make install           # Instala o binário em ~/.local/bin
+make uninstall         # Remove de ~/.local/bin
+make install-system    # Instala o binário em /usr/local/bin
+make uninstall-system  # Remove de /usr/local/bin
+make package           # Gera o .deb em dist/ (binário em /usr/bin)
 ```
 
 ## Contribuição

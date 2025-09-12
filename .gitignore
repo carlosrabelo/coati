@@ -18,8 +18,7 @@ credentials.json
 # ============================================================================
 
 # Directories
-bin/*
-!bin/.gitkeep
+target/
 dist/
 
 # Files
